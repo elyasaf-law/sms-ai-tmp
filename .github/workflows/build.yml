@@ -16,10 +16,12 @@ jobs:
           distribution: temurin
           java-version: '17'
       - uses: android-actions/setup-android@v3
-      - uses: gradle/actions/setup-gradle@v3
-        with:
-          gradle-version: '8.9'
-      - run: gradle assembleDebug --no-daemon
+      - name: gradle
+        run: |
+          wget -q https://services.gradle.org/distributions/gradle-8.9-bin.zip
+          unzip -q gradle-8.9-bin.zip
+          ./gradle-8.9/bin/gradle assembleDebug --no-daemon --stacktrace 2>&1 | tail -60
+          ls build/outputs/apk/debug
       - name: release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
