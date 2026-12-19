@@ -1,0 +1,26 @@
+plugins {
+    id 'com.android.application' version '8.5.2'
+}
+
+android {
+    namespace 'il.smsai'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'il.smsai'
+        minSdk 26
+        targetSdk 34
+        versionCode 3
+        versionName '3.0'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    sourceSets {
+        main {
+            manifest.srcFile 'AndroidManifest.xml'
+            java.srcDirs = ['src']
+            res.srcDirs = ['res']
+        }
+    }
+}
